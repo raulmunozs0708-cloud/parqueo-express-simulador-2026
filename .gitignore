@@ -1,0 +1,10 @@
+# Dependencias
+node_modules/
+
+# Archivos generados por Vite
+dist/
+web/dist/
+
+# Archivos temporales
+*.log
+.DS_Store

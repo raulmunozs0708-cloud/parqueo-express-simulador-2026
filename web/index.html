@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parqueo Express</title>
+
+    <link rel="stylesheet" href="/estilos.css">
+    <script type="module" src="/app.ts"></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>PARQUEO EXPRESS</h1>
+            <p>Sistema de control de estacionamiento</p>
+        </div>
+
+        <span class="estado-sistema">Sistema web</span>
+    </header>
+
+    <main class="contenedor">
+
+        <div id="mensaje" class="mensaje">
+            Cargando información del estacionamiento...
+        </div>
+
+        <!-- RESUMEN -->
+        <section class="resumen">
+
+            <article class="tarjeta">
+                <h3>Total de espacios</h3>
+                <p id="totalEspacios">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Espacios libres</h3>
+                <p id="espaciosLibres">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Espacios ocupados</h3>
+                <p id="espaciosOcupados">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Vehículos activos</h3>
+                <p id="vehiculosActivos">0</p>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Recaudación</h3>
+                <p id="recaudacion">$0</p>
+            </article>
+
+        </section>
+
+        <!-- REGISTRAR ENTRADA -->
+        <section class="panel">
+
+            <h2>Registrar entrada</h2>
+
+            <form id="formEntrada">
+
+                <div class="campo">
+                    <label for="placaEntrada">Placa del vehículo</label>
+
+                    <input
+                        type="text"
+                        id="placaEntrada"
+                        placeholder="Ejemplo: ABC123"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="espacioEntrada">Seleccionar espacio</label>
+
+                    <select id="espacioEntrada" required>
+                        <option value="">Seleccione un espacio</option>
+                    </select>
+                </div>
+
+                <button type="submit">Registrar entrada</button>
+
+            </form>
+
+        </section>
+
+        <!-- REGISTRAR SALIDA -->
+        <section class="panel">
+
+            <h2>Registrar salida</h2>
+
+            <form id="formSalida">
+
+                <div class="campo">
+                    <label for="placaSalida">Placa del vehículo</label>
+
+                    <input
+                        type="text"
+                        id="placaSalida"
+                        placeholder="Ingrese la placa"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Registrar salida ($1)</button>
+
+            </form>
+
+        </section>
+
+        <!-- ADMINISTRAR Y CONSULTAR ESPACIOS -->
+        <section class="panel">
+
+            <h2>Administrar espacios</h2>
+
+            <!-- CREAR ESPACIO -->
+            <form id="formCrearEspacio">
+
+                <div class="campo">
+                    <label for="codigoNuevoEspacio">
+                        Código del nuevo espacio
+                    </label>
+
+                    <input
+                        type="text"
+                        id="codigoNuevoEspacio"
+                        placeholder="Ejemplo: A07"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Agregar espacio</button>
+
+            </form>
+
+            <br>
+
+            <h2>Consultar espacios</h2>
+
+            <!-- FILTROS -->
+            <div class="filtros">
+
+                <div class="campo">
+                    <label for="filtroEstado">Filtrar por estado</label>
+
+                    <select id="filtroEstado">
+                        <option value="todos">Todos</option>
+                        <option value="libre">Libres</option>
+                        <option value="ocupado">Ocupados</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="buscarPlaca">
+                        Buscar vehículo por placa
+                    </label>
+
+                    <input
+                        type="text"
+                        id="buscarPlaca"
+                        placeholder="Escriba una placa"
+                    >
+                </div>
+
+            </div>
+
+            <!-- TABLA DE ESPACIOS -->
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Espacio</th>
+                            <th>Estado</th>
+                            <th>Vehículo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEspacios">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="panel">
+
+            <h2>Historial de movimientos</h2>
+
+            <div class="campo">
+
+                <label for="filtroMovimiento">
+                    Tipo de movimiento
+                </label>
+
+                <select id="filtroMovimiento">
+                    <option value="TODOS">Todos los movimientos</option>
+                    <option value="ENTRADA">Solo entradas</option>
+                    <option value="SALIDA">Solo salidas</option>
+                </select>
+
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Placa</th>
+                            <th>Espacio</th>
+                            <th>Movimiento</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaHistorial">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Parqueo Express - Sistema de control de estacionamiento</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "espacios": [
+    {
+      "codigo": "A01",
+      "estado": "libre"
+    },
+    {
+      "codigo": "A02",
+      "estado": "libre"
+    },
+    {
+      "codigo": "A03",
+      "estado": "libre"
+    },
+    {
+      "codigo": "A04",
+      "estado": "libre"
+    },
+    {
+      "codigo": "A05",
+      "estado": "libre"
+    }
+  ],
+  "estancias": [
+    {
+      "id": 1,
+      "placa": "ABC123",
+      "codigoEspacio": "A01",
+      "fechaEntrada": "2026-11-27T06:06:50.735Z",
+      "fechaSalida": "2026-11-27T06:06:50.739Z",
+      "estado": "finalizada"
+    },
+    {
+      "id": 2,
+      "placa": "ABC123",
+      "codigoEspacio": "A01",
+      "fechaEntrada": "2026-11-27T06:30:06.660Z",
+      "fechaSalida": "2026-11-27T06:31:52.493Z",
+      "estado": "finalizada"
+    },
+    {
+      "id": 3,
+      "placa": "PRU123",
+      "codigoEspacio": "A01",
+      "fechaEntrada": "2026-11-27T06:33:48.757Z",
+      "fechaSalida": "2026-11-27T06:34:25.373Z",
+      "estado": "finalizada"
+    }
+  ],
+  "recaudacion": 3
+}
